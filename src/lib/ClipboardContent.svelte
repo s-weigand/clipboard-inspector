@@ -2,6 +2,7 @@
 import { type BundledLanguage, type BundledTheme, bundledLanguages, codeToHtml } from "shiki";
 import Svelecte from "svelecte";
 import AwaitHtmlRender from "./AwaitHtmlRender.svelte";
+
 let {
   bufferType,
   bufferContent,

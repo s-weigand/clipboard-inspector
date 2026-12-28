@@ -2,6 +2,7 @@
 import ClipboardDataTable from "./lib/ClipboardDataTable.svelte";
 import PWABadge from "./lib/PWABadge.svelte";
 import type { ClipboardData } from "./types/ClipboardData";
+
 let pastedData = $state<ClipboardData>({
   buffers: {},
   files: null,

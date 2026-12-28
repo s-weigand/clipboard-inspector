@@ -6,6 +6,7 @@ import ClipboardContent from "./ClipboardContent.svelte";
 import ClipboardFiles from "./ClipboardFiles.svelte";
 import { updateTheme } from "./preview";
 import { userPreferences } from "./userPreferences";
+
 let { buffers, files }: ClipboardData = $props();
 let currentBufferType = $state<string>("");
 let bufferTypes = $derived(Object.keys(buffers));

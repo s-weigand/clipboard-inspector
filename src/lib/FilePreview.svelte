@@ -2,6 +2,7 @@
 import { type BundledTheme } from "shiki";
 import AwaitHtmlRender from "./AwaitHtmlRender.svelte";
 import { mediaPreview, supportsMediaPreview, textPreview } from "./preview";
+
 let { file, selectedTheme }: { file: File; selectedTheme: BundledTheme } = $props();
 
 let renderPreview = $state(file.size < 1e5);

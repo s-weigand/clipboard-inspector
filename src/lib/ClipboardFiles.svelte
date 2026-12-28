@@ -3,6 +3,7 @@ import { type BundledTheme } from "shiki";
 import AwaitHtmlRender from "./AwaitHtmlRender.svelte";
 import FilePreview from "./FilePreview.svelte";
 import { metaData } from "./preview";
+
 let { files, selectedTheme }: { files: FileList; selectedTheme: BundledTheme } = $props();
 </script>
 
