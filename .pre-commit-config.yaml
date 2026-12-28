@@ -30,3 +30,10 @@ repos:
     rev: "99de4085d81af3a663961cefebca004b631fcb10" # frozen: v2.6.12
     hooks:
       - id: biome-check
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    # Zizmor version.
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    hooks:
+      # Run the linter.
+      - id: zizmor
