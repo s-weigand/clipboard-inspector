@@ -3,7 +3,7 @@ import ClipboardDataTable from "./lib/ClipboardDataTable.svelte";
 import PWABadge from "./lib/PWABadge.svelte";
 import type { ClipboardData } from "./types/ClipboardData";
 
-let pastedData = $state<ClipboardData>({
+const pastedData = $state<ClipboardData>({
   buffers: {},
   files: null,
 });
@@ -31,29 +31,30 @@ const pastCallback = (event: ClipboardEvent) => {
     type="text"
     onpaste={pastCallback}
     placeholder="Paste to inspect your clipboard"
-    onkeypress={(event)=>{
-      event.preventDefault()
-      userTyped=true}}
-  />
-  {#if userTyped===true}
+    onkeypress={(event) => {
+      event.preventDefault();
+      userTyped = true;
+    }}
+  >
+  {#if userTyped === true}
     <p class="user-error">You should PASTE not TYPE! 🤓</p>
   {/if}
-    <ClipboardDataTable {...pastedData} />
-  </main>
+  <ClipboardDataTable {...pastedData} />
+</main>
 
 <PWABadge />
 
 <style>
-  input {
-    width: 11.5rem;
-    padding: 0.7rem;
-    margin-bottom: 3rem;
-    border-radius: 6px;
-    border: 1px solid;
-    background-color: var(--bg-color);
-    color: var(--font-color);
-  }
-  .user-error{
-    color: red;
-  }
+input {
+  width: 11.5rem;
+  padding: 0.7rem;
+  margin-bottom: 3rem;
+  border-radius: 6px;
+  border: 1px solid;
+  background-color: var(--bg-color);
+  color: var(--font-color);
+}
+.user-error {
+  color: red;
+}
 </style>

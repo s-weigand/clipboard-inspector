@@ -7,10 +7,10 @@
       }
     }
   },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
     }
   },
   "formatter": {
@@ -23,6 +23,7 @@
       "includes": ["*.svelte"],
       "linter": {
         "rules": {
+          "preset": "recommended",
           "style": {
             "useConst": "off",
             "useImportType": "off"

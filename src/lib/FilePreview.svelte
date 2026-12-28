@@ -1,5 +1,5 @@
 <script lang="ts">
-import { type BundledTheme } from "shiki";
+import type { BundledTheme } from "shiki";
 import AwaitHtmlRender from "./AwaitHtmlRender.svelte";
 import { mediaPreview, supportsMediaPreview, textPreview } from "./preview";
 
@@ -10,14 +10,9 @@ let renderPreview = $derived(file.size < 1e5);
 
 <div>
   {#if renderPreview === false}
-    <button type="button" onclick={() => (renderPreview = true)}
-      >Render preview</button
-    >
+    <button type="button" onclick={() => (renderPreview = true)}>Render preview</button>
   {:else if supportsMediaPreview(file) === true}
-    <AwaitHtmlRender
-      htmlContentPromise={mediaPreview(file)}
-      waitText="Creating preview..."
-    />
+    <AwaitHtmlRender htmlContentPromise={mediaPreview(file)} waitText="Creating preview..." />
   {:else}
     <AwaitHtmlRender
       htmlContentPromise={textPreview(file, selectedTheme)}
@@ -27,7 +22,7 @@ let renderPreview = $derived(file.size < 1e5);
 </div>
 
 <style>
-  div{
-    padding: 0.5rem;
-  }
+div {
+  padding: 0.5rem;
+}
 </style>

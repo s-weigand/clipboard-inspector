@@ -5,7 +5,6 @@ let { htmlContentPromise, waitText }: { htmlContentPromise: Promise<string>; wai
   $props();
 </script>
 
-
 {#await htmlContentPromise}
   <Throbber {waitText} />
 {:then preview}
