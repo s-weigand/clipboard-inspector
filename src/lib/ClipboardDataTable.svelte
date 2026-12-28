@@ -6,6 +6,7 @@ import ClipboardContent from "./ClipboardContent.svelte";
 import ClipboardFiles from "./ClipboardFiles.svelte";
 import { updateTheme } from "./preview";
 import { userPreferences } from "./userPreferences";
+
 let { buffers, files }: ClipboardData = $props();
 let currentBufferType = $state<string>("");
 let bufferTypes = $derived(Object.keys(buffers));
@@ -32,28 +33,23 @@ function isValidFileList(files: FileList | null): files is FileList {
 {#if bufferTypes.length !== 0}
   <div class="wrapper">
     <div class="preferences">
-      <Svelecte options={Object.keys(bundledThemes)}
-                value={selectedTheme}
-                onChange={
-                  (selection:{value:BundledTheme}) => {
-                    if(selection!==null){
-                      userPreferences.current.syntaxTheme = selection.value
-                    }
-                  }
-                }
-        />
+      <Svelecte
+        options={Object.keys(bundledThemes)}
+        value={selectedTheme}
+        onChange={(selection: { value: BundledTheme }) => {
+          if (selection !== null) {
+            userPreferences.current.syntaxTheme = selection.value;
+          }
+        }}
+      />
     </div>
     <div class="container">
       <div class="sidebar">
         {#each bufferTypes as bufferType (bufferType)}
-          <button
-            type="button"
-            onclick={() => (currentBufferType = bufferType)}
-          >
+          <button type="button" onclick={() => (currentBufferType = bufferType)}>
             <pre
-              class={bufferType === currentBufferType
-                ? `active ${bufferType}`
-                : `${bufferType}`}>{bufferType}</pre>
+              class={bufferType === currentBufferType ? `active ${bufferType}` : `${bufferType}`}
+            >{bufferType}</pre>
           </button>
         {/each}
       </div>
@@ -75,44 +71,43 @@ function isValidFileList(files: FileList | null): files is FileList {
 {/if}
 
 <style>
-  button {
-    all: unset;
-  }
-  pre {
-    margin: 0;
-    line-height: 2.5;
-    padding-inline: 1rem;
-  }
-  pre.Files {
-    margin-top: 2rem;
-  }
-  .preferences {
-    display: flex;
-    flex-direction: row;
-    flex-direction: row-reverse;
-  }
-  .container {
-    all: unset;
-    display: flex;
-    flex-direction: row;
-    text-align: left;
-    border-radius: 0.5rem;
-    border: 1px solid var(--font-color);
-  }
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid var(--font-color);
-  }
-  .sidebar pre.active {
-    background-color: rgba(165, 42, 42,0.3);
-    color: var(--font-color);
-    border-radius: 0.5rem 0 0 0.5rem;
-    outline: 1px solid var(--font-color);
-  }
-  .content {
-    max-width: 40rem;
-    min-width: 40rem;
-    word-wrap: break-word;
-  }
+button {
+  all: unset;
+}
+pre {
+  margin: 0;
+  line-height: 2.5;
+  padding-inline: 1rem;
+}
+pre.Files {
+  margin-top: 2rem;
+}
+.preferences {
+  display: flex;
+  flex-direction: row-reverse;
+}
+.container {
+  all: unset;
+  display: flex;
+  flex-direction: row;
+  text-align: left;
+  border-radius: 0.5rem;
+  border: 1px solid var(--font-color);
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--font-color);
+}
+.sidebar pre.active {
+  background-color: rgba(165, 42, 42, 0.3);
+  color: var(--font-color);
+  border-radius: 0.5rem 0 0 0.5rem;
+  outline: 1px solid var(--font-color);
+}
+.content {
+  max-width: 40rem;
+  min-width: 40rem;
+  word-wrap: break-word;
+}
 </style>
